@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@font-face {
+  font-family: "DMSans-Regular";
+  src: url("./assets/fonts/DMSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "DMSans-Medium";
+  src: url("./assets/fonts/DMSans-Medium.ttf") format("truetype");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "DMSans-Bold";
+  src: url("./assets/fonts/DMSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+@theme {
+  --font-dmregular: DMSans-Regular, "sans-serif";
+  --font-dmmedium: DMSans-Medium, "sans-serif";
+  --font-dmbold: DMSans-Bold, "sans-serif";
+}
+
+@keyframes glowMove {
+  0% {
+    background-position: 50% 50%;
+    opacity: 0.7;
+  }
+  50% {
+    background-position: 55% 45%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 50% 50%;
+    opacity: 0.7;
+  }
+}
+
+.glow-move {
+  background: radial-gradient(
+    120% 120% at 50% 50%,
+    rgba(226, 20, 233, 0.4) 8%,
+    rgba(23, 23, 23, 0.85) 45%,
+    #171717 100%
+  );
+  background-size: 200% 200%;
+  animation: glowMove 8s ease-in-out infinite;
+}
+
+@layer utilities {
+  .text-outline-neon {
+    -webkit-text-stroke: 2px #d946ef;
+    color: transparent;
+    text-shadow: 0 0 10px rgba(217, 70, 239, 0.6),
+      0 0 20px rgba(217, 70, 239, 0.4);
+  }
+}
